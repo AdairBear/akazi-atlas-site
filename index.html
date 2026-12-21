@@ -262,7 +262,7 @@ if (COUNTER && location.protocol === "https:") {
   const base = "https://" + COUNTER + ".goatcounter.com";
   const tag = document.createElement("script"); tag.async = true; tag.src = "https://gc.zgo.at/count.js";
   tag.dataset.goatcounter = base + "/count"; document.body.append(tag);
-  fetch(base + "/counter/TOTAL.json").then(r => r.json()).then(d => { $("visits").textContent = "Visits: " + Number(d.count).toLocaleString("en-US"); }).catch(() => { $("visits").textContent = "Visits: not available here"; });
+  fetch(base + "/counter/TOTAL.json").then(r => r.json()).then(d => { $("visits").textContent = "Visits: " + Number(d.count).toLocaleString("en-US"); }).catch(() => { $("visits").textContent = "Visits: counter blocked by this browser (Brave Shields or an ad blocker)"; });
 } else $("visits").textContent = "Visits: shown on the live site";
 const clear = el("button", "Clear \u2715"); clear.type = "button"; clear.id = "clear"; $("flags").append(clear);
 clear.onclick = () => { state.family = state.kind = state.flag = ""; $("q").value = ""; apply(); };
