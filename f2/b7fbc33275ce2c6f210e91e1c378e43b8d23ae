@@ -1,0 +1,19 @@
+index.html
+  s_4f8bc6daaea8ed::t_f8a005c81934c9 114,116,135-136,163,212,224-225,227,245-246,249-250,253,255-257,266-267
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f2b7fbc33275ce2c6f210e91e1c378e43b8d23ae",
+  "prompts": {},
+  "sessions": {
+    "s_4f8bc6daaea8ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a5aeffe-2766-45e1-a9e4-e3bc827f0584",
+        "model": "unknown"
+      },
+      "human_author": "Thomas Adair <34932535+AdairBear@users.noreply.github.com>"
+    }
+  }
+}
