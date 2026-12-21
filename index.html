@@ -139,6 +139,7 @@ footer{margin-top:24px;font-size:12px;color:var(--akz-dim)}
 @media (min-width:720px){.keys{grid-template-columns:repeat(8,1fr)}}
 #top{position:fixed;right:14px;bottom:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--akz-accent);background:var(--akz-pnl);color:var(--akz-accent-txt);font-size:20px;line-height:1;box-shadow:0 2px 8px #0008}
 #top[hidden]{display:none}
+#ftoggle{display:none}
 @media (max-width:719px){
   header{padding:12px 0 10px}
   .pitch{font-size:18px}
@@ -152,6 +153,9 @@ footer{margin-top:24px;font-size:12px;color:var(--akz-dim)}
   .keys button{padding:9px 2px}
   .flags button{padding:9px 12px}
   footer{line-height:1.6}
+  #top{width:40px;height:40px;bottom:12px;opacity:.9}
+  #ftoggle{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--akz-edge);border-radius:6px;background:var(--akz-soft);color:var(--akz-soft-txt);font:700 12px var(--akz-mono);letter-spacing:.08em;text-transform:uppercase}
+  body:not(.fopen) #keys,body:not(.fopen) #flags button:not(#clear){display:none}
 }
 </style>
 <body><div class="wrap">
@@ -172,6 +176,7 @@ footer{margin-top:24px;font-size:12px;color:var(--akz-dim)}
 <label class="find"><span>FIND:</span><input id="q" type="search" placeholder="S950, GOTEK, EDITOR..." autocomplete="off"></label>
 <div class="row"><span id="l2"></span><span id="l3"></span></div>
 </div>
+<button id="ftoggle" type="button" aria-expanded="false" aria-controls="keys"></button>
 <div class="keys" id="keys" role="group" aria-label="Type"></div>
 </div>
 <div class="bar"><div class="flags" id="flags" role="group" aria-label="Cost and source"></div>
@@ -275,6 +280,9 @@ function apply(keep) {
   $("more").textContent = "Show " + Math.min(PAGE, rest) + " more (" + rest + " left)";
   for (const [b, key, value] of buttons) b.setAttribute("aria-pressed", state[key] === value);
   none.hidden = shown > 0;
+  const open = document.body.classList.contains("fopen"), active = (state.kind ? 1 : 0) + (state.flag ? 1 : 0);
+  $("ftoggle").textContent = "Filters" + (active ? " (" + active + ")" : "") + (open ? " \u25B4" : " \u25BE");
+  $("ftoggle").setAttribute("aria-expanded", open);
   clear.hidden = !(state.family || state.kind || state.flag || $("q").value);
   $("count").textContent = shown + "/" + rows.length;
   $("l1").textContent = "ATLAS  " + (FAMILIES[state.family] || "All");
@@ -283,6 +291,7 @@ function apply(keep) {
 }
 $("top").onclick = () => window.scrollTo({top: 0, behavior: "smooth"});
 addEventListener("scroll", () => { $("top").hidden = scrollY < 900; }, {passive: true});
+$("ftoggle").onclick = () => { document.body.classList.toggle("fopen"); apply(true); };
 $("more").onclick = () => { limit += PAGE; apply(true); };
 $("q").addEventListener("input", () => apply());
 apply();
