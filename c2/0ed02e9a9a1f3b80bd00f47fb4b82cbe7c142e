@@ -1,0 +1,19 @@
+index.html
+  s_6c4ea5d13fae57::t_7cd39d978f739c 192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c20ed02e9a9a1f3b80bd00f47fb4b82cbe7c142e",
+  "prompts": {},
+  "sessions": {
+    "s_6c4ea5d13fae57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1fc8518f-8de0-46ba-bd7c-a43676ef959e",
+        "model": "unknown"
+      },
+      "human_author": "Thomas Adair <34932535+AdairBear@users.noreply.github.com>"
+    }
+  }
+}
